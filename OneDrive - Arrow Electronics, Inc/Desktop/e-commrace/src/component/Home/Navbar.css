@@ -1,0 +1,13 @@
+.navbar.sticky {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+}
+.navbar-nav .nav-link {
+  color: rgb(17, 15, 15);
+}
+.navbar {
+  background-color: #ffffff;
+  color: white;
+}
