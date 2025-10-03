@@ -1,0 +1,222 @@
+{
+  "info": {
+    "name": "Dental Appointment System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Get Google OAuth URL - Doctor",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/google/url?role=doctor",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "google", "url"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "doctor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Google OAuth URL - Client",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/google/url?role=client",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "google", "url"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "client"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Google OAuth Callback",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/google/callback",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "google", "callback"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"your_auth_code\",\n  \"state\": \"doctor_or_client\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/current-user",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "current-user"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Calendar Management",
+      "item": [
+        {
+          "name": "Sync Calendar",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/calendar/sync",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "calendar", "sync"]
+            }
+          }
+        },
+        {
+          "name": "Create Slot",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/calendar/slots",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "calendar", "slots"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startTime\": \"2025-10-01T09:00:00Z\",\n  \"endTime\": \"2025-10-01T10:00:00Z\",\n  \"type\": \"General Consultation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Available Slots",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/calendar/slots?doctorId={{doctorId}}&startDate=2025-10-01&endDate=2025-10-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "calendar", "slots"],
+              "query": [
+                {
+                  "key": "doctorId",
+                  "value": "{{doctorId}}"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2025-10-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2025-10-31"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Book Slot",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/calendar/slots/book",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "calendar", "slots", "book"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slotId\": \"{{slotId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhook Management",
+      "item": [
+        {
+          "name": "Setup Webhook",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/webhook/setup",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "webhook", "setup"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Renew Webhook",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/webhook/renew",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "webhook", "renew"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "userId",
+      "value": "your_user_id"
+    },
+    {
+      "key": "doctorId",
+      "value": "your_doctor_id"
+    },
+    {
+      "key": "slotId",
+      "value": "your_slot_id"
+    }
+  ]
+}
